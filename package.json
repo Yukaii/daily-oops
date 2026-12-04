@@ -16,10 +16,12 @@
     "analyze": "next analyze"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-free": "5.15.3",
+    "@fortawesome/fontawesome-free": "7.3.1",
     "@giscus/react": "^3.1.0",
-    "@primer/css": "21.0.7",
+    "@primer/css": "22.3.3",
     "@primer/octicons-react": "19.43.0",
+    "@primer/primitives": "^11.10.0",
+    "@primer/view-components": "^0.53.5",
     "@yukaii/github-highlightjs-themes": "^1.0.0",
     "classnames": "^2.5.1",
     "copy-to-clipboard": "^3.3.3",

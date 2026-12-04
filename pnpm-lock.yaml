@@ -13,17 +13,23 @@ importers:
   .:
     dependencies:
       '@fortawesome/fontawesome-free':
-        specifier: 5.15.3
-        version: 5.15.3
+        specifier: 7.3.1
+        version: 7.3.1
       '@giscus/react':
         specifier: ^3.1.0
         version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@primer/css':
-        specifier: 21.0.7
-        version: 21.0.7
+        specifier: 22.3.3
+        version: 22.3.3(@primer/primitives@11.10.0)
       '@primer/octicons-react':
         specifier: 19.43.0
         version: 19.43.0(react@19.3.1)
+      '@primer/primitives':
+        specifier: ^11.10.0
+        version: 11.10.0
+      '@primer/view-components':
+        specifier: ^0.53.5
+        version: 0.53.5(@primer/primitives@11.10.0)
       '@yukaii/github-highlightjs-themes':
         specifier: ^1.0.0
         version: 1.0.0
@@ -287,8 +293,8 @@ packages:
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@fortawesome/fontawesome-free@5.15.3':
-    resolution: {integrity: sha512-rFnSUN/QOtnOAgqFRooTA3H57JLDm0QEG/jPdk+tLQNL/eWd+Aok8g3qCI+Q1xuDPWpGW/i9JySpJVsq8Q0s9w==}
+  '@fortawesome/fontawesome-free@7.3.1':
+    resolution: {integrity: sha512-wmglKKPDIkgV3aWlZzWECCPoGIkYCulzBwxG9+w7rc5BGapZ6cPMpoPOT8k36J0Ni7PPX6c/rsoMWfS4d1MUMg==}
     engines: {node: '>=6'}
 
   '@giscus/react@3.1.0':
@@ -297,20 +303,20 @@ packages:
       react: ^16 || ^17 || ^18 || ^19
       react-dom: ^16 || ^17 || ^18 || ^19
 
-  '@github/auto-check-element@5.4.1':
-    resolution: {integrity: sha512-AJeHV1ifpby5Hp2wJIzcsdIB5YAq869F7ilNv2GygTVpHOSCfYSS29/hJ5GGTLgfKpPRgTmJcMi5OetKR8eH1g==}
+  '@github/auto-check-element@6.0.0':
+    resolution: {integrity: sha512-87mHEywJEtlG/37zFrx4PUgDqczgtv9jrauW3IojNy9y+nALIAm6e2jnWpfgcqeMWSevzph2M6reJoHpuSjyWw==}
 
-  '@github/auto-complete-element@3.5.1':
-    resolution: {integrity: sha512-7/g6Nz6Zz4/k0m/L0n+OEO29WZcXgXwLJn7Ql02UbIMR2ClFEZIwIvvzb+3fEECOyLpFrZC/JH7Svz9RYPc+wA==}
+  '@github/auto-complete-element@3.8.0':
+    resolution: {integrity: sha512-rS2Uj38V1BsenLvrIswV5IXfiYH2/KUhz6inot+JXho/fFOO+01tsW1HxqSdIXqh5EDuoY0f/GQsztZcH22AXQ==}
 
-  '@github/catalyst@1.6.0':
-    resolution: {integrity: sha512-u8A+DameixqpeyHzvnJWTGj+wfiskQOYHzSiJscCWVfMkIT3rxnbHMtGh3lMthaRY21nbUOK71WcsCnCrXhBJQ==}
+  '@github/catalyst@1.8.1':
+    resolution: {integrity: sha512-dnN4WWpbeuQvA17LvsGdlXEueJdBk9y+I+WO5pdNpoHNOXPsFcz3hJrq1iRmdsNgQOf4S8e83axtwIxvG62eWA==}
 
-  '@github/clipboard-copy-element@1.2.1':
-    resolution: {integrity: sha512-PLccyUCnzmOQ6zrRsH66rr67iumJyP5r7ij17ezprFQAK/oA8CXhlC8LTG+xpW3cYAvnp2zCgRNTfXS8wk09Lg==}
+  '@github/clipboard-copy-element@1.3.2':
+    resolution: {integrity: sha512-+rOAp75FeTcAiTxXNWMgigs0doiYifM6868z/aTxTdNmPuQxktr8fytwL2xXj5UJAZBKsca96/afDVoHZncF6Q==}
 
-  '@github/combobox-nav@2.1.7':
-    resolution: {integrity: sha512-Webx0W5iTpkk5Chy9dB/1BEUORQ0qrwui8HaaVBiy75W2VOJg96WTuKj1rXENAJ3XTMhdEF53bn0LYfvP0EKvg==}
+  '@github/combobox-nav@2.3.1':
+    resolution: {integrity: sha512-gwxPzLw8XKecy1nP63i9lOBritS3bWmxl02UX6G0TwMQZbMem1BCS1tEZgYd3mkrkiDrUMWaX+DbFCuDFo3K+A==}
 
   '@github/details-menu-element@1.0.13':
     resolution: {integrity: sha512-gMkii86w/oUP5dq8yOWZn1sgbgtFj3AYETxxtpsqRggZktgd8te4+npAn4Hm+936c/lxmEzXqfjARL/CzGR4+w==}
@@ -318,17 +324,20 @@ packages:
   '@github/image-crop-element@5.0.0':
     resolution: {integrity: sha512-Vgm2OwWAs1ESoib/t5sjxsAYo6YTOxxAjWDRxswX7qrqoyCejTZ3hshdo4Ep5e+Mz/GVTZC3rdMtg06dk/eT4g==}
 
-  '@github/include-fragment-element@6.3.0':
-    resolution: {integrity: sha512-BJTt8ZE/arsbC9lQtTH8c1hZS0ZigiN+kzH54ffQ6MhHLT83h0OpSdS9NEVocPl2uuO6w3qxnEKTDzUGMQ5rdQ==}
+  '@github/include-fragment-element@6.4.1':
+    resolution: {integrity: sha512-ffgXc7qwBtY/rYcMkAjxZJlyOPFaeC9K1Oc+n7Edwt3BAHPokUSdMfDivb+/dGO+NU2n7l1/L4v5uQN+wBeV4g==}
 
   '@github/mini-throttle@2.1.1':
     resolution: {integrity: sha512-KtOPaB+FiKJ6jcKm9UKyaM5fPURHGf+xcp+b4Mzoi81hOc6M1sIGpMZMAVbNzfa2lW5+RPGKq888Px0j76OZ/A==}
 
-  '@github/relative-time-element@4.3.0':
-    resolution: {integrity: sha512-+tFjX9//HRS1HnBa5cNgfEtE52arwiutYg1TOF+Trk40SPxst9Q8Rtc3BKD6aKsvfbtub68vfhipgchGjj9o7g==}
+  '@github/relative-time-element@5.5.0':
+    resolution: {integrity: sha512-26CRhNinOPFb9D3/VJ3qk5J4K6i/f/pa42ijphWsC5Wa6iC3EKQWP4O83f11znzn1LcDMtKOiEcJ8D/LqP78Xg==}
 
-  '@github/tab-container-element@3.3.0':
-    resolution: {integrity: sha512-vHlN/GXgaJFJhh4oUYRh1pc4RAqduKlQOrEjVgSxR4JhLXsQcZ/hKWfCsRZAuZbSPzUGEYvggdieamS4FRSe4g==}
+  '@github/remote-input-element@0.4.0':
+    resolution: {integrity: sha512-apsMwsFW24F+w2wzT8oKoBi9lpm6GeFOmtuL+1YwDVmIiwixfHOD3MnEsEOv0RwmHsMdWmIjP9mxWyTWPKZHGg==}
+
+  '@github/tab-container-element@3.4.0':
+    resolution: {integrity: sha512-Yx70pO8A0p7Stnm9knKkUNX8i4bjuwDYZarRkM8JH0Z+ffhpe++oNAPbzGI9GEcGugRHvKuSC6p4YOdoHtTniQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -674,8 +683,8 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@oddbird/popover-polyfill@0.1.1':
-    resolution: {integrity: sha512-X9gxiwKtN1ZumOoe9KRLpe37nshLtwHm/IJflIxgjanXz/FqKb0DQ7BlWu+iqUn/O0/jWYgkKnTLtsC9JlgwQg==}
+  '@oddbird/popover-polyfill@0.5.2':
+    resolution: {integrity: sha512-iFrvar5SOMtKFOSjYvs4z9UlLqDdJbMx0mgISLcPedv+g0ac5sgeETLGtipHCVIae6HJPclNEH5aCyD1RZaEHw==}
 
   '@parcel/watcher-android-arm64@2.6.0':
     resolution: {integrity: sha512-trgpLSCKRC/huFjXX/Smh+0sWe4+YtKfktIToiMl59ghz7z+qkH6kMvNnUbLyRs9N11t8l4svSCs1+5B3rOAhA==}
@@ -763,23 +772,30 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
-  '@primer/behaviors@1.3.5':
-    resolution: {integrity: sha512-HWwz+6MrfK5NTWcg9GdKFpMBW/yrAV937oXiw2eDtsd88P3SRwoCt6ZO6QmKp9RP3nDU9cbqmuGZ0xBh0eIFeg==}
+  '@primer/behaviors@1.11.0':
+    resolution: {integrity: sha512-kDHtaw9kfCjPVT61eM731ftckhGyWiPX+OKmUccLN9sMFt9E6FXmsPAbny7O0RBxeW1Xj/NHNdbMEjYEg2dBYg==}
 
-  '@primer/css@21.0.7':
-    resolution: {integrity: sha512-Iq0VkpLVZqHZTo2JOIv+RPVu3bWj/BU/MIZrNZ4GRTJTY0YFQ/YCmUYKY1swgiCiPF/RKew5xIkf1cWaqtkQEA==}
-    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
+  '@primer/css@22.3.3':
+    resolution: {integrity: sha512-PpWux+RXnqt2ub4F9NJ7JCc5e9VfWLJ9FEbN6wjJj+6XvVElcWw5aw/zW0cAyHmhzhkMqh4lT3WYw7gSRWPn7g==}
+    engines: {node: '>=16.0.0'}
+    peerDependencies:
+      '@primer/primitives': 10.x || 11.x
+
+  '@primer/live-region-element@0.8.2':
+    resolution: {integrity: sha512-eVEw6wSpLSaJqMrSQkX7RtZVZ3OTfZmsurFjM8Uj8YrJUGeWTrd2aMtWyhTAt0iKBqRbp+Z3sKxJL9MM3IVDLw==}
 
   '@primer/octicons-react@19.43.0':
     resolution: {integrity: sha512-mzT4wWv69iNIyQ7ldoZlVW0SW8HwjsmghZQIhYR9Wt8u5R+35/f+Z276h8yfSL4AmWca6/zuzM+1wrcTEtW7OQ==}
     peerDependencies:
       react: '>=16.3'
 
-  '@primer/primitives@7.12.0':
-    resolution: {integrity: sha512-QKNxfWm7Ik1Ulswyp3KeUL2xnQj8i0E7DdB6lOrh29o7LgyuutwcOHi4CGapBIOR1fYURu+yROSTHQ2C2aDK7A==}
+  '@primer/primitives@11.10.0':
+    resolution: {integrity: sha512-ihZxIst4Izry284StKFjpbYvX6R/IBFTLu+qiuAmR93PsKF2hdjoabhSYwKI8iCxOUx94jVP55bI3NoY7STjYQ==}
 
-  '@primer/view-components@0.1.9':
-    resolution: {integrity: sha512-LtqJBkTMS+odYXqKhOZxBvyAAlXTA+C6o3eXDQN8Nwmja48SKAlFrwb+HpXLvgpbbDg1eY2LKmypokv44dl0Uw==}
+  '@primer/view-components@0.53.5':
+    resolution: {integrity: sha512-ItSBibNgr2bB3AOhonoC2vggJdLGULGucaWwpddEyaiCJUVhwG37IvbMSvkFX9r6GeOqdPa5PcBbM/sGWKMnJg==}
+    peerDependencies:
+      '@primer/primitives': 10.x || 11.x
 
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
@@ -2460,7 +2476,7 @@ snapshots:
       '@eslint/core': 0.17.0
       levn: 0.4.1
 
-  '@fortawesome/fontawesome-free@5.15.3': {}
+  '@fortawesome/fontawesome-free@7.3.1': {}
 
   '@giscus/react@3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -2468,31 +2484,33 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@github/auto-check-element@5.4.1':
+  '@github/auto-check-element@6.0.0':
     dependencies:
       '@github/mini-throttle': 2.1.1
 
-  '@github/auto-complete-element@3.5.1':
+  '@github/auto-complete-element@3.8.0':
     dependencies:
-      '@github/combobox-nav': 2.1.7
+      '@github/combobox-nav': 2.3.1
 
-  '@github/catalyst@1.6.0': {}
+  '@github/catalyst@1.8.1': {}
 
-  '@github/clipboard-copy-element@1.2.1': {}
+  '@github/clipboard-copy-element@1.3.2': {}
 
-  '@github/combobox-nav@2.1.7': {}
+  '@github/combobox-nav@2.3.1': {}
 
   '@github/details-menu-element@1.0.13': {}
 
   '@github/image-crop-element@5.0.0': {}
 
-  '@github/include-fragment-element@6.3.0': {}
+  '@github/include-fragment-element@6.4.1': {}
 
   '@github/mini-throttle@2.1.1': {}
 
-  '@github/relative-time-element@4.3.0': {}
+  '@github/relative-time-element@5.5.0': {}
 
-  '@github/tab-container-element@3.3.0': {}
+  '@github/remote-input-element@0.4.0': {}
+
+  '@github/tab-container-element@3.4.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -2736,7 +2754,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.15.0
 
-  '@oddbird/popover-polyfill@0.1.1': {}
+  '@oddbird/popover-polyfill@0.5.2': {}
 
   '@parcel/watcher-android-arm64@2.6.0':
     optional: true
@@ -2797,33 +2815,38 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
-  '@primer/behaviors@1.3.5': {}
+  '@primer/behaviors@1.11.0': {}
 
-  '@primer/css@21.0.7':
+  '@primer/css@22.3.3(@primer/primitives@11.10.0)':
     dependencies:
-      '@primer/primitives': 7.12.0
-      '@primer/view-components': 0.1.9
+      '@primer/primitives': 11.10.0
+
+  '@primer/live-region-element@0.8.2':
+    dependencies:
+      '@lit-labs/ssr-dom-shim': 1.6.0
 
   '@primer/octicons-react@19.43.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@primer/primitives@7.12.0': {}
+  '@primer/primitives@11.10.0': {}
 
-  '@primer/view-components@0.1.9':
+  '@primer/view-components@0.53.5(@primer/primitives@11.10.0)':
     dependencies:
-      '@github/auto-check-element': 5.4.1
-      '@github/auto-complete-element': 3.5.1
-      '@github/catalyst': 1.6.0
-      '@github/clipboard-copy-element': 1.2.1
+      '@github/auto-check-element': 6.0.0
+      '@github/auto-complete-element': 3.8.0
+      '@github/catalyst': 1.8.1
+      '@github/clipboard-copy-element': 1.3.2
       '@github/details-menu-element': 1.0.13
       '@github/image-crop-element': 5.0.0
-      '@github/include-fragment-element': 6.3.0
-      '@github/mini-throttle': 2.1.1
-      '@github/relative-time-element': 4.3.0
-      '@github/tab-container-element': 3.3.0
-      '@oddbird/popover-polyfill': 0.1.1
-      '@primer/behaviors': 1.3.5
+      '@github/include-fragment-element': 6.4.1
+      '@github/relative-time-element': 5.5.0
+      '@github/remote-input-element': 0.4.0
+      '@github/tab-container-element': 3.4.0
+      '@oddbird/popover-polyfill': 0.5.2
+      '@primer/behaviors': 1.11.0
+      '@primer/live-region-element': 0.8.2
+      '@primer/primitives': 11.10.0
 
   '@rtsao/scc@1.1.0': {}
 
@@ -3318,7 +3341,7 @@ snapshots:
       eslint: 9.39.4
       eslint-import-resolver-node: 0.3.9
       eslint-import-resolver-typescript: 3.6.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint@9.39.4))(eslint@9.39.4)
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-typescript@3.6.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint@9.39.4))(eslint@9.39.4))(eslint@9.39.4)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-typescript@3.6.0)(eslint@9.39.4)
       eslint-plugin-jsx-a11y: 6.10.2(eslint@9.39.4)
       eslint-plugin-react: 7.37.5(eslint@9.39.4)
       eslint-plugin-react-hooks: 7.1.1(eslint@9.39.4)
@@ -3349,7 +3372,7 @@ snapshots:
       enhanced-resolve: 5.15.0
       eslint: 9.39.4
       eslint-module-utils: 2.12.1(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint@9.39.4))(eslint@9.39.4))(eslint@9.39.4)
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-typescript@3.6.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint@9.39.4))(eslint@9.39.4))(eslint@9.39.4)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-typescript@3.6.0)(eslint@9.39.4)
       fast-glob: 3.3.3
       get-tsconfig: 4.7.0
       is-core-module: 2.16.1
@@ -3371,7 +3394,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-typescript@3.6.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint@9.39.4))(eslint@9.39.4))(eslint@9.39.4):
+  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.58.2(eslint@9.39.4)(typescript@5.9.3))(eslint-import-resolver-typescript@3.6.0)(eslint@9.39.4):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.1.9

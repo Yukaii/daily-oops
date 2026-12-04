@@ -63,12 +63,12 @@ export const ScrollProgress = () => {
           right: 0;
           height: 3px;
           z-index: 999999;
-          background-color: var(--color-bg-subtle);
+          background-color: var(--bgColor-muted);
         }
 
         .scroll-progress {
           height: 100%;
-          background-color: var(--color-accent-emphasis);
+          background-color: var(--bgColor-accent-emphasis);
         }
       `}</style>
     </Portal>

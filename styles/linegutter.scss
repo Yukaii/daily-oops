@@ -14,8 +14,8 @@
         text-align: right;
         padding: 0 5px 0 16px;
         user-select: none;
-        color: var(--color-scale-gray-4);
-        background-color: var(--color-bg-subtle);
+        color: var(--fgColor-disabled);
+        background-color: var(--bgColor-muted);
         width: 1%;
         position: sticky;
         left: 0;
@@ -35,7 +35,7 @@
         padding-right: 16px;
 
         &.highlighted {
-          background-color: var(--color-auto-yellow-1);
+          background-color: var(--bgColor-attention-muted);
         }
       }
     }
@@ -63,7 +63,7 @@
   .highlight pre,
   pre {
     padding: 0;
-    border: 1px solid var(--color-border-default);
+    border: 1px solid var(--borderColor-default);
     overflow: unset;
     position: relative;
 

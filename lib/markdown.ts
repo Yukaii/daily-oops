@@ -132,7 +132,7 @@ const wrapCodeLines = (html: string, lang = '', langAttrs = ''): string => {
 
   const lineNumberClass = showLineNumber ? ' has-line-number' : ''
   const clipboardButton =
-    '<button class="top-1 right-1 btn copy-snippet-button position-absolute"><i class="fas fa-clipboard"></i><i class="fas fa-check"></i></button>'
+    '<button class="top-1 right-1 btn copy-snippet-button position-absolute"><i class="fa-solid fa-clipboard"></i><i class="fa-solid fa-check"></i></button>'
 
   return `${clipboardButton}<table class="fence-wrapper${lineNumberClass}"><tbody>${codeRows}</tbody></table>`
 }

@@ -242,7 +242,7 @@ export async function PostPage({
       target="_blank"
       rel="noopener noreferrer"
     >
-      <i className="fas fa-file-alt" /> HackMD
+      <i className="fa-solid fa-file-lines" /> HackMD
     </a>
   )
 

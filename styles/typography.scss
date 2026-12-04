@@ -38,7 +38,7 @@
     text-align: center;
 
     figcaption {
-      color: var(--color-fg-muted);
+      color: var(--fgColor-muted);
       font-size: 14px;
     }
 
@@ -52,6 +52,6 @@
   }
 
   mark {
-    background-color: var(--color-auto-yellow-2);
+    background-color: var(--bgColor-attention-muted);
   }
 }

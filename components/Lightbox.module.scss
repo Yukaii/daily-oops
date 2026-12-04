@@ -6,7 +6,7 @@
   align-items: stretch;
   justify-content: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--color-canvas-backdrop) 84%, transparent);
+  background: color-mix(in srgb, var(--overlay-backdrop-bgColor) 84%, transparent);
   backdrop-filter: blur(14px);
 }
 
@@ -30,14 +30,14 @@
   display: flex;
   align-items: center;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--borderColor-default);
   border-radius: 0.875rem;
-  background: color-mix(in srgb, var(--color-canvas-overlay) 92%, transparent);
-  box-shadow: var(--color-shadow-medium);
+  background: color-mix(in srgb, var(--overlay-bgColor) 92%, transparent);
+  box-shadow: var(--shadow-resting-medium);
 }
 
 .counter {
-  color: var(--color-fg-muted);
+  color: var(--fgColor-muted);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -47,7 +47,7 @@
 .caption {
   margin: 0;
   max-width: min(100%, 42rem);
-  color: var(--color-fg-default);
+  color: var(--fgColor-default);
   font-size: 0.95rem;
   line-height: 1.5;
   text-align: center;
@@ -60,7 +60,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
-  box-shadow: var(--color-shadow-medium);
+  box-shadow: var(--shadow-resting-medium);
   backdrop-filter: blur(10px);
   transition: transform 0.16s ease;
 
@@ -100,10 +100,10 @@
   justify-content: center;
   padding: 1rem;
   gap: 0.875rem;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--borderColor-default);
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-canvas-overlay) 92%, transparent);
-  box-shadow: var(--color-shadow-large);
+  background: color-mix(in srgb, var(--overlay-bgColor) 92%, transparent);
+  box-shadow: var(--shadow-floating-large);
   overflow: hidden;
 }
 
