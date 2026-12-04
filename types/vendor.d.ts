@@ -21,11 +21,3 @@ declare module 'markdown-it-*' {
 declare module 'markdown-it/lib/common/utils' {
   export function isSpace(code: number): boolean
 }
-
-declare module 'shorthash' {
-  const shorthash: {
-    unique(input: string): string
-  }
-
-  export = shorthash
-}
