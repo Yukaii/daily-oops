@@ -112,6 +112,7 @@ export async function HomePage({ locale }: { locale: AppLocale }) {
           </button>
         </Link>
 
+        {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- feed.xml is a route handler, not a page */}
         <a href="/feed.xml">
           <button className="mt-3 btn btn-primary" type="button">
             {copy.home.subscribeViaRss}
@@ -136,6 +137,7 @@ export async function BlogPage({ locale }: { locale: AppLocale }) {
 
         <BlogPageSearch locale={locale} posts={posts} />
 
+        {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- feed.xml is a route handler, not a page */}
         <a href="/feed.xml">
           <button className="mt-3 btn btn-primary" type="button">
             {copy.home.subscribeViaRss}

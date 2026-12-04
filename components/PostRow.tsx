@@ -14,6 +14,7 @@ import {
 import { PostPreview } from '@/types'
 
 import useReadStatus from '../lib/hooks/useReadStatus'
+
 import styles from './PostRow.module.css'
 
 type PostRowProps = {

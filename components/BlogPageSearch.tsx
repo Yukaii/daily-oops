@@ -6,8 +6,9 @@ import { useDeferredValue, useMemo, useState } from 'react'
 import { AppLocale, getMessages } from '@/lib/i18n'
 import { SearchablePostPreview } from '@/types'
 
-import styles from './BlogPageSearch.module.css'
 import PostRow from './PostRow'
+
+import styles from './BlogPageSearch.module.css'
 
 type BlogPageSearchProps = {
   locale: AppLocale

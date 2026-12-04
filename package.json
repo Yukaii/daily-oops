@@ -12,8 +12,10 @@
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "eslint .",
-    "analyze": "next analyze"
+    "lint": "oxlint",
+    "analyze": "next analyze",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
@@ -64,12 +66,8 @@
     "@types/node": "^24.12.2",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "eslint": "9.39.4",
-    "eslint-config-next": "16.5.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-prettier": "^5.5.7",
-    "eslint-plugin-simple-import-sort": "^13.0.0",
-    "prettier": "^3.10.2",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "5.9.3"
   }
 }

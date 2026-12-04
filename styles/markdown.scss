@@ -70,7 +70,8 @@
   .callout-info {
     border-color: var(--fgColor-accent);
 
-    &::before, .callout-icon {
+    &::before,
+    .callout-icon {
       color: var(--fgColor-accent);
     }
   }
@@ -78,7 +79,8 @@
   .callout-warning {
     border-color: var(--fgColor-attention);
 
-    &::before, .callout-icon {
+    &::before,
+    .callout-icon {
       color: var(--fgColor-attention);
     }
   }
@@ -86,7 +88,8 @@
   .callout-success {
     border-color: var(--fgColor-success);
 
-    &::before, .callout-icon {
+    &::before,
+    .callout-icon {
       color: var(--fgColor-success);
     }
   }
@@ -94,7 +97,8 @@
   .callout-danger {
     border-color: var(--fgColor-danger);
 
-    &::before, .callout-icon {
+    &::before,
+    .callout-icon {
       color: var(--fgColor-danger);
     }
   }

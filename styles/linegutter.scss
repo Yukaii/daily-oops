@@ -2,8 +2,8 @@
   table.fence-wrapper {
     width: 100%;
     display: table;
-    margin-top: .5em;
-    margin-bottom: .5em;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
 
     td {
       border: none;
@@ -67,7 +67,7 @@
     overflow: unset;
     position: relative;
 
-    &>code {
+    & > code {
       width: 100%;
       overflow: auto;
       display: block;

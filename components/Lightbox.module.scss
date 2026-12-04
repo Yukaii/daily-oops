@@ -6,7 +6,11 @@
   align-items: stretch;
   justify-content: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--overlay-backdrop-bgColor) 84%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--overlay-backdrop-bgColor) 84%,
+    transparent
+  );
   backdrop-filter: blur(14px);
 }
 

@@ -7,13 +7,13 @@ publish = ".next"
 NEXT_USE_NETLIFY_EDGE = "true"
 
 [[redirects]]
-  from = "/.well-known/host-meta*"
-  to = "https://fed.brid.gy/.well-known/host-meta:splat"
-  status = 302
+from = "/.well-known/host-meta*"
+to = "https://fed.brid.gy/.well-known/host-meta:splat"
+status = 302
 [[redirects]]
-  from = "/.well-known/webfinger*"
-  to = "https://fed.brid.gy/.well-known/webfinger"
-  status = 302
+from = "/.well-known/webfinger*"
+to = "https://fed.brid.gy/.well-known/webfinger"
+status = 302
 
 [[plugins]]
 package = "@netlify/plugin-nextjs"
