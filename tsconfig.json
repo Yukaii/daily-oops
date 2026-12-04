@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "target": "es2018",
     "lib": ["dom", "dom.iterable", "esnext"],
     "skipLibCheck": true,
@@ -24,7 +23,8 @@
     "paths": {
       "@/*": ["./*"]
     },
-    "allowJs": true
+    "allowJs": true,
+    "types": ["node", "gtag.js"]
   },
   "include": [
     "next-env.d.ts",
