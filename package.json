@@ -12,12 +12,12 @@
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "analyze": "next analyze"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "5.15.3",
     "@giscus/react": "^3.1.0",
-    "@next/bundle-analyzer": "16.5.0",
     "@primer/css": "21.0.7",
     "@primer/octicons-react": "19.43.0",
     "@yukaii/github-highlightjs-themes": "^1.0.0",
@@ -72,7 +72,6 @@
     "@types/node": "^24.12.2",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "babel-plugin-module-resolver": "^4.1.0",
     "eslint": "9.39.4",
     "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "^10.1.9",
