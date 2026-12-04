@@ -1,8 +1,8 @@
+@use './typography';
+@use './markdown';
 @import '@fortawesome/fontawesome-free/css/fontawesome.css';
 @import '@fortawesome/fontawesome-free/css/solid.css';
 @import '@fortawesome/fontawesome-free/css/brands.css';
-@import './typography';
-@import './markdown';
 
 html {
   scroll-padding-top: 54px; /* height of sticky header */
@@ -97,7 +97,7 @@ html {
 
   .fa-check {
     display: none;
-    color: var(--color-success-fg);
+    color: var(--fgColor-success);
   }
 
   .fa-clipboard {
@@ -194,10 +194,10 @@ html {
   z-index: 120;
   min-width: 12rem;
   padding: 0.35rem;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--borderColor-default);
   border-radius: 0.75rem;
-  background: var(--color-canvas-overlay);
-  box-shadow: var(--color-shadow-large);
+  background: var(--overlay-bgColor);
+  box-shadow: var(--shadow-floating-large);
 }
 
 .site-mobile-menu-item {
@@ -217,7 +217,7 @@ html {
 
   &:hover,
   &:focus-visible {
-    background: var(--color-neutral-muted);
+    background: var(--bgColor-neutral-muted);
     text-decoration: none;
   }
 }
@@ -233,7 +233,7 @@ html {
 .site-mobile-menu-item-value {
   flex: 0 0 auto;
   margin-left: auto;
-  color: var(--color-fg-muted);
+  color: var(--fgColor-muted);
   font-size: 0.875rem;
 }
 

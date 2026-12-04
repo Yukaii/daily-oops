@@ -14,6 +14,7 @@ import {
 import { PostPreview } from '@/types'
 
 import useReadStatus from '../lib/hooks/useReadStatus'
+
 import styles from './PostRow.module.css'
 
 type PostRowProps = {
@@ -77,7 +78,7 @@ export default function PostRow({
     >
       <div
         className="mt-1 mr-2 d-flex flex-items-start"
-        style={{ color: 'var(--color-scale-orange-3)' }}
+        style={{ color: 'var(--unread-dot-color)' }}
       >
         {isRead ? (
           <div style={{ width: 16, height: 16 }} />

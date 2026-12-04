@@ -1,5 +1,3 @@
-import { isSpace } from 'markdown-it/lib/common/utils'
-
 type MarkdownToken = {
   info: string
   markup?: string
@@ -26,6 +24,9 @@ type BlockRuleState = {
     }
     renderer: {
       rules: Record<string, RendererRule>
+    }
+    utils: {
+      isSpace: (code: number) => boolean
     }
   }
   parentType: string
@@ -69,11 +70,11 @@ const calloutToClassMap = {
 } as const
 
 const calloutToIconMap = {
-  note: 'info-circle',
+  note: 'circle-info',
   tip: 'fire',
-  warning: 'exclamation-triangle',
-  danger: 'exclamation-circle',
-  todo: 'check-circle',
+  warning: 'triangle-exclamation',
+  danger: 'circle-exclamation',
+  todo: 'circle-check',
 } as const
 
 const renderCalloutOpen: RendererRule = (tokens, idx) => {
@@ -82,11 +83,11 @@ const renderCalloutOpen: RendererRule = (tokens, idx) => {
   const className =
     calloutToClassMap[info as keyof typeof calloutToClassMap] ?? 'info'
   const icon =
-    calloutToIconMap[info as keyof typeof calloutToIconMap] ?? 'info-circle'
+    calloutToIconMap[info as keyof typeof calloutToIconMap] ?? 'circle-info'
 
   return (
     `<div class="callout callout-${className}" data-label="${info}">` +
-    `<span class="callout-icon"><i class="fas fa-fw fa-${icon}"></i></span>`
+    `<span class="callout-icon"><i class="fa-solid fa-fw fa-${icon}"></i></span>`
   )
 }
 
@@ -195,7 +196,7 @@ const calloutRule: BlockRule = (state, startLine, endLine, silent) => {
       while (pos < max) {
         ch = state.src.charCodeAt(pos)
 
-        if (!isSpace(ch)) {
+        if (!state.md.utils.isSpace(ch)) {
           break
         }
 

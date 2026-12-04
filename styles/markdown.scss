@@ -21,7 +21,7 @@
   }
 
   s {
-    color: var(--color-fg-muted);
+    color: var(--fgColor-muted);
   }
 
   .callout {
@@ -38,7 +38,7 @@
       padding: 0;
       border: none;
       background-color: transparent;
-      color: var(--color-fg-default);
+      color: var(--fgColor-default);
 
       > p {
         margin: 0;
@@ -50,7 +50,7 @@
       left: 0em;
       transform: translateX(2em);
       font-size: 0.7em;
-      background-color: var(--color-canvas-default);
+      background-color: var(--bgColor-default);
       padding: 0 1em 0 1.5em;
       position: absolute;
       content: attr(data-label);
@@ -63,39 +63,43 @@
       top: -1.2em;
       left: 1em;
       padding: 0 0.4em;
-      background-color: var(--color-canvas-default);
+      background-color: var(--bgColor-default);
     }
   }
 
   .callout-info {
-    border-color: var(--color-accent-fg);
+    border-color: var(--fgColor-accent);
 
-    &::before, .callout-icon {
-      color: var(--color-accent-fg);
+    &::before,
+    .callout-icon {
+      color: var(--fgColor-accent);
     }
   }
 
   .callout-warning {
-    border-color: var(--color-attention-fg);
+    border-color: var(--fgColor-attention);
 
-    &::before, .callout-icon {
-      color: var(--color-attention-fg);
+    &::before,
+    .callout-icon {
+      color: var(--fgColor-attention);
     }
   }
 
   .callout-success {
-    border-color: var(--color-success-fg);
+    border-color: var(--fgColor-success);
 
-    &::before, .callout-icon {
-      color: var(--color-success-fg);
+    &::before,
+    .callout-icon {
+      color: var(--fgColor-success);
     }
   }
 
   .callout-danger {
-    border-color: var(--color-danger-fg);
+    border-color: var(--fgColor-danger);
 
-    &::before, .callout-icon {
-      color: var(--color-danger-fg);
+    &::before,
+    .callout-icon {
+      color: var(--fgColor-danger);
     }
   }
 }

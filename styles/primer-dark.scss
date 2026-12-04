@@ -1,12 +1,22 @@
 @use 'sass:meta';
 
+// Primer's display scales invert in dark mode, so no single token matches
+// the old --color-scale-orange-3 in both themes.
+:root {
+  --unread-dot-color: var(--display-orange-scale-3);
+}
+
+html[data-color-mode='dark'],
+.theme-transition-snapshot[data-color-mode='dark'] {
+  --unread-dot-color: var(--display-orange-scale-7);
+}
+
 html[data-color-mode='dark'],
 .theme-transition-snapshot[data-color-mode='dark'] {
   .markdown-body {
-
     h1,
     h2 {
-      border-color: var(--color-border-default);
+      border-color: var(--borderColor-default);
     }
 
     img {
@@ -26,11 +36,12 @@ html[data-color-mode='dark'],
     h5,
     h6 {
       .octicon-link {
-        color: var(--color-fg-muted);
+        color: var(--fgColor-muted);
       }
     }
   }
 
-  @include meta.load-css('@yukaii/github-highlightjs-themes/themes/github-dark-dimmed.css'
+  @include meta.load-css(
+    '@yukaii/github-highlightjs-themes/themes/github-dark-dimmed.css'
   );
 }

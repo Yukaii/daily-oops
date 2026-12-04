@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: color-mix(in srgb, var(--color-canvas-default) 40%, transparent);
+  background: color-mix(in srgb, var(--bgColor-default) 40%, transparent);
   backdrop-filter: blur(16px);
 }
 
@@ -14,10 +14,10 @@
   width: min(100%, 42rem);
   max-height: min(80vh, 40rem);
   overflow: auto;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--borderColor-default);
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-canvas-overlay) 94%, transparent);
-  box-shadow: var(--color-shadow-large);
+  background: color-mix(in srgb, var(--overlay-bgColor) 94%, transparent);
+  box-shadow: var(--shadow-floating-large);
 }
 
 .header {
@@ -29,8 +29,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 1.25rem 1rem;
-  border-bottom: 1px solid var(--color-border-muted);
-  background: color-mix(in srgb, var(--color-canvas-overlay) 96%, transparent);
+  border-bottom: 1px solid var(--borderColor-muted);
+  background: color-mix(in srgb, var(--overlay-bgColor) 96%, transparent);
 }
 
 .headerCopy {
@@ -45,7 +45,7 @@
 
 .headerDescription {
   margin: 0.35rem 0 0;
-  color: var(--color-fg-muted);
+  color: var(--fgColor-muted);
 }
 
 .body {
@@ -62,7 +62,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-fg-muted);
+  color: var(--fgColor-muted);
 }
 
 .table {
@@ -73,7 +73,7 @@
 .table th,
 .table td {
   padding: 0.625rem 0;
-  border-top: 1px solid var(--color-border-muted);
+  border-top: 1px solid var(--borderColor-muted);
   text-align: left;
   vertical-align: top;
 }
@@ -86,7 +86,7 @@
 .table th {
   width: 8rem;
   padding-right: 1rem;
-  color: var(--color-fg-muted);
+  color: var(--fgColor-muted);
   font-weight: 500;
 }
 
@@ -96,10 +96,11 @@
   justify-content: center;
   min-width: 2.2rem;
   padding: 0.2rem 0.55rem;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--borderColor-default);
   border-radius: 999px;
-  background: var(--color-canvas-subtle);
-  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-border-default) 70%, transparent);
+  background: var(--bgColor-muted);
+  box-shadow: inset 0 -1px 0
+    color-mix(in srgb, var(--borderColor-default) 70%, transparent);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
@@ -107,7 +108,7 @@
 
 .note {
   margin: 1rem 0 0;
-  color: var(--color-fg-muted);
+  color: var(--fgColor-muted);
   font-size: 0.9375rem;
 }
 

@@ -135,7 +135,7 @@ export const IframePreviewCard = ({
             width: 100%;
             height: calc(100% - 38px);
             border: none;
-            background-color: var(--color-bg-default);
+            background-color: var(--bgColor-default);
           }
         `}</style>
       </>
@@ -233,11 +233,11 @@ export const IframePreviewCard = ({
 
         .iframe-preview-card .close {
           cursor: pointer;
-          color: var(--color-fg-subtle);
+          color: var(--fgColor-disabled);
         }
 
         .iframe-preview-card .close:hover {
-          color: var(--color-fg-muted);
+          color: var(--fgColor-muted);
         }
 
         .iframe-preview-card .resize-handle {
@@ -248,7 +248,7 @@ export const IframePreviewCard = ({
 
         .iframe-preview-card .resize-handle:hover,
         .iframe-preview-card .resize-handle.is-resizing {
-          background-color: var(--color-accent-emphasis);
+          background-color: var(--bgColor-accent-emphasis);
           transition: background-color 0.2s ease-in-out;
         }
 
@@ -286,7 +286,7 @@ export const IframePreviewCard = ({
         .iframe-preview-card
           .resize-handle--bottom-right:hover
           ~ .resize-handle--right {
-          background-color: var(--color-accent-emphasis);
+          background-color: var(--bgColor-accent-emphasis);
         }
       `}</style>
     </Portal>

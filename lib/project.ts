@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+
 import YAML from 'yaml'
 
 import { normalizeLocale } from '@/lib/i18n'

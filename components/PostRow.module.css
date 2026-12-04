@@ -3,19 +3,19 @@
 }
 
 .postRow:focus-visible {
-  outline: 2px solid var(--color-accent-emphasis);
+  outline: 2px solid var(--borderColor-accent-emphasis);
   outline-offset: -2px;
-  background-color: var(--color-accent-subtle);
+  background-color: var(--bgColor-accent-muted);
 }
 
 .postRow:hover .postLink {
-  color: var(--color-accent-fg);
+  color: var(--fgColor-accent);
 }
 
 .postLink {
-  color: var(--color-fg-default);
+  color: var(--fgColor-default);
 }
 
 .postLink:hover {
-  color: var(--color-accent-fg);
+  color: var(--fgColor-accent);
 }

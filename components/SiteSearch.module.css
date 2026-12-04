@@ -23,10 +23,10 @@
   right: 0;
   width: min(24rem, calc(100vw - 2rem));
   padding: 0.75rem;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--borderColor-default);
   border-radius: 0.75rem;
-  background: var(--color-canvas-overlay);
-  box-shadow: var(--color-shadow-large);
+  background: var(--overlay-bgColor);
+  box-shadow: var(--shadow-floating-large);
   z-index: 130;
 }
 
@@ -59,10 +59,10 @@
 
 .results {
   margin-top: 0.5rem;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--borderColor-default);
   border-radius: 0.75rem;
-  background: var(--color-canvas-overlay);
-  box-shadow: var(--color-shadow-large);
+  background: var(--overlay-bgColor);
+  box-shadow: var(--shadow-floating-large);
   overflow: hidden;
 }
 
@@ -87,12 +87,12 @@
   padding: 0.75rem 0.875rem;
   color: inherit;
   text-decoration: none;
-  border-top: 1px solid var(--color-border-muted);
+  border-top: 1px solid var(--borderColor-muted);
 }
 
 .resultLink:hover,
 .resultLink:focus-visible {
-  background: var(--color-neutral-muted);
+  background: var(--bgColor-neutral-muted);
   text-decoration: none;
 }
 
@@ -103,7 +103,7 @@
 .resultMeta {
   display: block;
   margin-bottom: 0.2rem;
-  color: var(--color-fg-muted);
+  color: var(--fgColor-muted);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -111,13 +111,13 @@
 
 .resultTitle {
   display: block;
-  color: var(--color-fg-default);
+  color: var(--fgColor-default);
   font-weight: 600;
 }
 
 .emptyState {
   padding: 0.75rem 0.875rem;
-  color: var(--color-fg-muted);
+  color: var(--fgColor-muted);
 }
 
 @media (min-width: 769px) {
