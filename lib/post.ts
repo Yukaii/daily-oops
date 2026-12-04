@@ -213,34 +213,33 @@ export const getAllPostsWithSlug = cache(async (): Promise<Post[]> => {
 
   const posts = (
     await Promise.all(
-      notes.map(
-        (note): Promise<Post | null> =>
-          limit(async (): Promise<Post | null> => {
-            const fullContent = await fetchPostData(note.id)
+      notes.map((note): Promise<Post | null> =>
+        limit(async (): Promise<Post | null> => {
+          const fullContent = await fetchPostData(note.id)
 
-            if (!fullContent) {
-              return null
-            }
+          if (!fullContent) {
+            return null
+          }
 
-            const { data, content } = parseMeta<NoteFrontmatter>(fullContent)
-            const meta = normalizePostMeta(data)
-            const slug = getSlugFromNote(note, data)
+          const { data, content } = parseMeta<NoteFrontmatter>(fullContent)
+          const meta = normalizePostMeta(data)
+          const slug = getSlugFromNote(note, data)
 
-            return {
+          return {
+            id: note.id,
+            meta,
+            content,
+            note: {
               id: note.id,
-              meta,
-              content,
-              note: {
-                id: note.id,
-                title: note.title,
-              },
               title: note.title,
-              date: getDateFromNote(note, data),
-              slug,
-              tags: note.tags,
-              publishedAt: normalizePublishedAt(note.publishedAt),
-            }
-          }),
+            },
+            title: note.title,
+            date: getDateFromNote(note, data),
+            slug,
+            tags: note.tags,
+            publishedAt: normalizePublishedAt(note.publishedAt),
+          }
+        }),
       ),
     )
   )
