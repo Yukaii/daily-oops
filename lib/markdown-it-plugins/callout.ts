@@ -1,5 +1,3 @@
-import { isSpace } from 'markdown-it/lib/common/utils'
-
 type MarkdownToken = {
   info: string
   markup?: string
@@ -26,6 +24,9 @@ type BlockRuleState = {
     }
     renderer: {
       rules: Record<string, RendererRule>
+    }
+    utils: {
+      isSpace: (code: number) => boolean
     }
   }
   parentType: string
@@ -195,7 +196,7 @@ const calloutRule: BlockRule = (state, startLine, endLine, silent) => {
       while (pos < max) {
         ch = state.src.charCodeAt(pos)
 
-        if (!isSpace(ch)) {
+        if (!state.md.utils.isSpace(ch)) {
           break
         }
 

@@ -137,6 +137,20 @@ const wrapCodeLines = (html: string, lang = '', langAttrs = ''): string => {
   return `${clipboardButton}<table class="fence-wrapper${lineNumberClass}"><tbody>${codeRows}</tbody></table>`
 }
 
+// markdown-it-html5-embed (unmaintained) calls `md.utils.assign`, which was
+// removed in markdown-it 14. Hand it a view of `md` whose `utils` restores
+// `assign`; everything else resolves through the prototype to the real
+// instance, so the rules it registers still land on `md`.
+const withLegacyAssign =
+  (plugin: (md: any, options: unknown) => void) =>
+  (md: any, options: unknown): void =>
+    plugin(
+      Object.create(md, {
+        utils: { value: { ...md.utils, assign: Object.assign } },
+      }),
+      options,
+    )
+
 const containerClassNamesMap = {
   info: 'flash',
   success: 'flash flash-success',
@@ -183,6 +197,10 @@ const md = MarkdownIt('default', {
   },
 })
 
+// markdown-it 14 stopped linkifying bare domains (e.g. "fly.io"); keep the
+// pre-14 behavior so existing posts render unchanged.
+md.linkify.set({ fuzzyLink: true })
+
 md.use(require('markdown-it-abbr'))
   .use(require('markdown-it-deflist'))
   .use(require('markdown-it-mark'))
@@ -196,11 +214,13 @@ md.use(require('markdown-it-abbr'))
     figcaption: true,
   })
   .use(markdownItAnchor, {
-    permalink: true,
-    permalinkClass: 'anchor',
-    permalinkBefore: true,
-    permalinkSymbol:
-      '<svg class="octicon octicon-link" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l-2.5 2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>',
+    tabIndex: false,
+    permalink: markdownItAnchor.permalink.linkInsideHeader({
+      class: 'anchor',
+      placement: 'before',
+      symbol:
+        '<svg class="octicon octicon-link" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l-2.5 2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>',
+    }),
   })
   .use(markdownItToc)
   .use(markdownItContainer, 'success', { render: containerRenderer })
@@ -228,9 +248,9 @@ md.use(require('markdown-it-abbr'))
     },
   })
   .use(require('markdown-it-ruby'))
-  .use(require('markdown-it-emoji'))
+  .use(require('markdown-it-emoji').full)
   .use(require('markdown-it-task-lists'), {})
-  .use(require('markdown-it-html5-embed'), {
+  .use(withLegacyAssign(require('markdown-it-html5-embed')), {
     html5embed: {
       useImageSyntax: true,
     },

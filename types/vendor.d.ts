@@ -17,7 +17,3 @@ declare module 'markdown-it-*' {
   const plugin: any
   export = plugin
 }
-
-declare module 'markdown-it/lib/common/utils' {
-  export function isSpace(code: number): boolean
-}
