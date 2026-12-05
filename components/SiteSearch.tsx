@@ -1,7 +1,7 @@
 'use client'
 
 import { SearchIcon } from '@primer/octicons-react'
-import Fuse from 'fuse.js/basic'
+import type FuseType from 'fuse.js/basic'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
@@ -29,8 +29,11 @@ type SiteSearchProps = {
 
 const MAX_RESULTS = 6
 
-const createFuse = (items: SearchIndexItem[]) => {
-  return new Fuse(items, {
+const createFuse = (
+  FuseConstructor: typeof FuseType,
+  items: SearchIndexItem[],
+) => {
+  return new FuseConstructor(items, {
     ignoreLocation: true,
     minMatchCharLength: 1,
     threshold: 0.35,
@@ -54,13 +57,20 @@ export default function SiteSearch({ locale, variant }: SiteSearchProps) {
   const deferredQuery = useDeferredValue(query.trim())
 
   const [items, setItems] = useState<SearchIndexItem[] | null>(null)
+  const [fuseConstructor, setFuseConstructor] = useState<
+    typeof FuseType | null
+  >(null)
   const [isIndexLoading, setIsIndexLoading] = useState(false)
 
-  const fuse = useMemo(() => (items ? createFuse(items) : null), [items])
+  const fuse = useMemo(
+    () =>
+      items && fuseConstructor ? createFuse(fuseConstructor, items) : null,
+    [fuseConstructor, items],
+  )
   const isDesktop = variant === 'nav-desktop'
 
-  // Fetch the prebuilt search index lazily so every page's RSC payload
-  // doesn't embed all post previews.
+  // Fetch the prebuilt search index and Fuse.js lazily so every page's initial
+  // bundle and RSC payload stay lean.
   useEffect(() => {
     if (!isOpen || items !== null || isIndexLoading) {
       return
@@ -69,16 +79,19 @@ export default function SiteSearch({ locale, variant }: SiteSearchProps) {
     let cancelled = false
     setIsIndexLoading(true)
 
-    fetch(`/api/search-index?locale=${locale}`)
-      .then((response) => {
+    Promise.all([
+      import('fuse.js/basic').then((mod) => mod.default),
+      fetch(`/api/search-index?locale=${locale}`).then((response) => {
         if (!response.ok) {
           throw new Error(`Search index request failed: ${response.status}`)
         }
 
         return response.json() as Promise<SearchIndexItem[]>
-      })
-      .then((indexItems) => {
+      }),
+    ])
+      .then(([FuseModule, indexItems]) => {
         if (!cancelled) {
+          setFuseConstructor(() => FuseModule)
           setItems(indexItems)
         }
       })
@@ -193,7 +206,9 @@ export default function SiteSearch({ locale, variant }: SiteSearchProps) {
           aria-label={copy.siteSearch.open}
           title={copy.siteSearch.open}
           aria-expanded={isOpen}
-          aria-controls={`${inputId}-results`}
+          aria-controls={
+            isOpen && deferredQuery !== '' ? `${inputId}-results` : undefined
+          }
         >
           <SearchIcon />
         </button>
@@ -205,7 +220,9 @@ export default function SiteSearch({ locale, variant }: SiteSearchProps) {
           aria-label={copy.siteSearch.open}
           title={copy.siteSearch.open}
           aria-expanded={isOpen}
-          aria-controls={`${inputId}-results`}
+          aria-controls={
+            isOpen && deferredQuery !== '' ? `${inputId}-results` : undefined
+          }
         >
           <SearchIcon />
         </button>

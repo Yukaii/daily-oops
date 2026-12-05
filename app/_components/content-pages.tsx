@@ -1,3 +1,4 @@
+import { FileIcon } from '@primer/octicons-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -106,17 +107,16 @@ export async function HomePage({ locale }: { locale: AppLocale }) {
           ))}
         </div>
 
-        <Link href={getLocalizedPath('/blog', locale)}>
-          <button className="mt-3 btn mr-2" type="button">
-            {copy.home.morePosts}
-          </button>
+        <Link
+          href={getLocalizedPath('/blog', locale)}
+          className="mt-3 btn mr-2"
+        >
+          {copy.home.morePosts}
         </Link>
 
         {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- feed.xml is a route handler, not a page */}
-        <a href="/feed.xml">
-          <button className="mt-3 btn btn-primary" type="button">
-            {copy.home.subscribeViaRss}
-          </button>
+        <a href="/feed.xml" className="mt-3 btn btn-primary">
+          {copy.home.subscribeViaRss}
         </a>
       </div>
     </div>
@@ -138,10 +138,8 @@ export async function BlogPage({ locale }: { locale: AppLocale }) {
         <BlogPageSearch locale={locale} posts={posts} />
 
         {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- feed.xml is a route handler, not a page */}
-        <a href="/feed.xml">
-          <button className="mt-3 btn btn-primary" type="button">
-            {copy.home.subscribeViaRss}
-          </button>
+        <a href="/feed.xml" className="mt-3 btn btn-primary">
+          {copy.home.subscribeViaRss}
         </a>
       </div>
     </article>
@@ -200,7 +198,7 @@ export function OldProjectsPage({ locale }: { locale: AppLocale }) {
               <img
                 src={project.image}
                 style={{ borderRadius: 0 }}
-                alt={project.image}
+                alt={project.title}
               />
             ) : null}
             <div className="px-3 pa-2">
@@ -244,7 +242,7 @@ export async function PostPage({
       target="_blank"
       rel="noopener noreferrer"
     >
-      <i className="fa-solid fa-file-lines" /> HackMD
+      <FileIcon className="mr-1" /> HackMD
     </a>
   )
 
@@ -267,8 +265,14 @@ export async function PostPage({
           Yukai Huang
         </a>
 
-        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-        <img className="u-photo" src="/avatar.jpg" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="u-photo"
+          src="/avatar.jpg"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
 
         <a className="u-bridgy-fed" href="https://fed.brid.gy/">
           https://fed.brid.gy/
@@ -285,7 +289,7 @@ export async function PostPage({
               className="u-photo"
               width={820}
               height={312}
-              priority
+              preload
               sizes="(max-width: 820px) 100vw, 820px"
             />
           </div>

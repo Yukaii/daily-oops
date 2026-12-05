@@ -131,8 +131,11 @@ const wrapCodeLines = (html: string, lang = '', langAttrs = ''): string => {
     .join('')
 
   const lineNumberClass = showLineNumber ? ' has-line-number' : ''
-  const clipboardButton =
-    '<button class="top-1 right-1 btn copy-snippet-button position-absolute"><i class="fa-solid fa-clipboard"></i><i class="fa-solid fa-check"></i></button>'
+  const clipboardIcon =
+    '<svg class="octicon copy-icon-clipboard" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg>'
+  const checkIcon =
+    '<svg class="octicon copy-icon-check" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>'
+  const clipboardButton = `<button type="button" aria-label="Copy code" class="top-1 right-1 btn copy-snippet-button position-absolute">${clipboardIcon}${checkIcon}</button>`
 
   return `${clipboardButton}<table class="fence-wrapper${lineNumberClass}"><tbody>${codeRows}</tbody></table>`
 }
@@ -218,8 +221,11 @@ md.use(require('markdown-it-abbr'))
     permalink: markdownItAnchor.permalink.linkInsideHeader({
       class: 'anchor',
       placement: 'before',
+      renderAttrs: (slug: string) => ({
+        'aria-label': `Permalink to ${decodeURIComponent(slug)}`,
+      }),
       symbol:
-        '<svg class="octicon octicon-link" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l-2.5 2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>',
+        '<svg class="octicon octicon-link" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l-2.5 2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>',
     }),
   })
   .use(markdownItToc)
@@ -256,6 +262,35 @@ md.use(require('markdown-it-abbr'))
     },
   })
   .use(markdownItCallout)
+
+const defaultImageRenderer = md.renderer.rules.image
+md.renderer.rules.image = (
+  tokens: Array<{
+    attrGet: (name: string) => string | null
+    attrSet: (name: string, value: string) => void
+  }>,
+  idx: number,
+  options: unknown,
+  env: unknown,
+  self: MarkdownRenderer,
+): string => {
+  const token = tokens[idx]
+  if (!token.attrGet('loading')) {
+    token.attrSet('loading', 'lazy')
+  }
+  if (!token.attrGet('decoding')) {
+    token.attrSet('decoding', 'async')
+  }
+  return defaultImageRenderer
+    ? defaultImageRenderer(tokens, idx, options, env, self)
+    : self.renderToken(
+        tokens as unknown as MarkdownToken[],
+        idx,
+        options,
+        env,
+        self,
+      )
+}
 
 export function parseMeta<
   TFrontmatter extends Record<string, unknown> = Record<string, unknown>,

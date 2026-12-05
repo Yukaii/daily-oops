@@ -1,15 +1,11 @@
-import '@primer/css/index.scss'
+import '@/styles/primer.scss'
 // @primer/css 22 no longer bundles these; they now ship with view-components
 // and expect radius tokens from primitives.
 import '@primer/primitives/dist/css/functional/size/radius.css'
 import '@primer/view-components/app/components/primer/alpha/underline_nav.css'
 import '@primer/view-components/app/components/primer/beta/border_box.css'
-import '@primer/view-components/app/components/primer/beta/flash.css'
-import '@primer/view-components/app/components/primer/beta/truncate.css'
 import '@/styles/globals.scss'
 import '@/styles/primer-dark.scss'
-import '@/styles/linegutter.scss'
-import '@yukaii/github-highlightjs-themes/themes/github-light-default.css'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import type { ReactNode } from 'react'
@@ -75,9 +71,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
             <Script
               async
               src={`https://www.googletagmanager.com/gtag/js?id=${NEXT_PUBLIC_GA_TRACKING_ID}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="gtag-init" strategy="afterInteractive">
+            <Script id="gtag-init" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
@@ -96,7 +92,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             async
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${NEXT_PUBLIC_ADSENSE_ID}`}
             crossOrigin="anonymous"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
         ) : null}
 

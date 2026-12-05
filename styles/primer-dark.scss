@@ -1,5 +1,3 @@
-@use 'sass:meta';
-
 // Primer's display scales invert in dark mode, so no single token matches
 // the old --color-scale-orange-3 in both themes.
 :root {
@@ -40,8 +38,4 @@ html[data-color-mode='dark'],
       }
     }
   }
-
-  @include meta.load-css(
-    '@yukaii/github-highlightjs-themes/themes/github-dark-dimmed.css'
-  );
 }

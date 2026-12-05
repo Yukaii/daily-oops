@@ -1,0 +1,233 @@
+// Minimal Primer CSS subset: only light/dark themes, core components, and utilities used by this site.
+
+// Pruned Primer light/dark + primitive tokens (only tokens referenced by this site)
+@import './primer-tokens.css';
+
+// Support variables & mixins (0 CSS output)
+@import '@primer/css/support/index.scss';
+
+// Core & product modules actually used
+@import '@primer/css/base/index.scss';
+@import '@primer/css/box/index.scss';
+@import '@primer/css/buttons/button.scss';
+@import '@primer/css/forms/form-control.scss';
+@import '@primer/css/avatars/circle-badge.scss';
+@import '@primer/css/markdown/index.scss';
+@import '@primer/css/layout/container.scss';
+
+// Targeted Primer utilities used across the site
+// (avoids ~200 KB of unused responsive utility permutations).
+.color-fg-default {
+  color: var(--fgColor-default) !important;
+}
+
+.color-fg-muted {
+  color: var(--fgColor-muted) !important;
+}
+
+.color-bg-default {
+  background-color: var(--bgColor-default) !important;
+}
+
+.color-bg-subtle {
+  background-color: var(--bgColor-muted) !important;
+}
+
+.color-bg-accent {
+  background-color: var(--bgColor-accent-muted) !important;
+}
+
+.color-border-accent-emphasis {
+  border-color: var(--borderColor-accent-emphasis) !important;
+}
+
+.color-shadow-small {
+  box-shadow: var(--shadow-resting-small) !important;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.text-mono {
+  font-family: var(--fontStack-monospace) !important;
+}
+
+.text-semibold {
+  font-weight: var(--base-text-weight-semibold, 600) !important;
+}
+
+.text-small {
+  font-size: var(--text-body-size-small, 12px) !important;
+}
+
+.no-underline {
+  text-decoration: none !important;
+}
+
+.d-block {
+  display: block !important;
+}
+
+.d-flex {
+  display: flex !important;
+}
+
+.d-inline-block {
+  display: inline-block !important;
+}
+.border {
+  border: var(--borderWidth-thin, 1px) solid
+    var(--borderColor-default, var(--color-border-default)) !important;
+}
+
+.border-bottom {
+  border-bottom: var(--borderWidth-thin, 1px) solid
+    var(--borderColor-default, var(--color-border-default)) !important;
+}
+
+.rounded-2 {
+  border-radius: var(--borderRadius-medium, 6px) !important;
+}
+
+.rounded-3 {
+  border-radius: var(--borderRadius-large, 8px) !important;
+}
+
+.top-0 {
+  top: 0 !important;
+}
+
+.top-1 {
+  top: 4px !important;
+}
+
+.right-1 {
+  right: 4px !important;
+}
+
+.flex-auto {
+  flex: auto !important;
+}
+
+.flex-column {
+  flex-direction: column !important;
+}
+
+.flex-items-center {
+  align-items: center !important;
+}
+
+.flex-items-start {
+  align-items: flex-start !important;
+}
+
+.flex-justify-center {
+  justify-content: center !important;
+}
+
+.flex-justify-between {
+  justify-content: space-between !important;
+}
+
+.flex-wrap {
+  flex-wrap: wrap !important;
+}
+
+.position-sticky {
+  position: sticky !important;
+}
+
+.position-absolute {
+  position: absolute !important;
+}
+
+.overflow-hidden {
+  overflow: hidden !important;
+}
+
+.user-select-none {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+.mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.mt-1 {
+  margin-top: var(--base-size-4, 4px) !important;
+}
+
+.mt-3 {
+  margin-top: var(--base-size-16, 16px) !important;
+}
+
+.mr-1 {
+  margin-right: var(--base-size-4, 4px) !important;
+}
+
+.mr-2 {
+  margin-right: var(--base-size-8, 8px) !important;
+}
+
+.mb-1 {
+  margin-bottom: var(--base-size-4, 4px) !important;
+}
+
+.mb-3 {
+  margin-bottom: var(--base-size-16, 16px) !important;
+}
+
+.mb-5 {
+  margin-bottom: var(--base-size-32, 32px) !important;
+}
+
+.p-2 {
+  padding: var(--base-size-8, 8px) !important;
+}
+
+.p-3 {
+  padding: var(--base-size-16, 16px) !important;
+}
+
+.px-2 {
+  padding-right: var(--base-size-8, 8px) !important;
+  padding-left: var(--base-size-8, 8px) !important;
+}
+
+.px-3 {
+  padding-right: var(--base-size-16, 16px) !important;
+  padding-left: var(--base-size-16, 16px) !important;
+}
+
+.py-3 {
+  padding-top: var(--base-size-16, 16px) !important;
+  padding-bottom: var(--base-size-16, 16px) !important;
+}
+
+.py-4 {
+  padding-top: var(--base-size-24, 24px) !important;
+  padding-bottom: var(--base-size-24, 24px) !important;
+}
+
+.pt-4 {
+  padding-top: var(--base-size-24, 24px) !important;
+}
+
+.pb-1 {
+  padding-bottom: var(--base-size-4, 4px) !important;
+}
+
+.pb-2 {
+  padding-bottom: var(--base-size-8, 8px) !important;
+}
+
+.pb-3 {
+  padding-bottom: var(--base-size-16, 16px) !important;
+}
+
+.pb-6 {
+  padding-bottom: var(--base-size-40, 40px) !important;
+}

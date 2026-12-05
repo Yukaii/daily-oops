@@ -25,7 +25,7 @@ import {
 } from '@/lib/i18n'
 import { openShortcutsHelp } from '@/lib/keyboardShortcuts'
 
-import LogoAnimated from '../public/logo-animated.gif'
+import LogoAnimated from '../public/logo-animated.webp'
 import SiteSearch from './SiteSearch'
 
 const NightSwitch = dynamic(() => import('./NightSwitch'), {
@@ -139,9 +139,9 @@ const Header = ({ locale }: HeaderProps) => {
           <Image
             src={LogoAnimated}
             alt="Daily Oops"
-            // Animated GIF: bypass the optimizer to preserve animation.
+            // Animated WebP: bypass the optimizer to preserve animation.
             unoptimized
-            priority
+            preload
             style={{ height: 'auto', maxWidth: '90%' }}
           />
         </div>
@@ -152,33 +152,38 @@ const Header = ({ locale }: HeaderProps) => {
       </div>
 
       <nav
+        aria-label="Primary"
         className="UnderlineNav site-header-nav color-bg-subtle px-3 position-sticky top-0"
         style={{ zIndex: 99 }}
       >
         <div className="site-nav">
           <div
             className="UnderlineNav-body site-nav-tabs"
-            role="tablist"
             style={{ maxWidth: '100%' }}
           >
-            {items.map((item) => (
-              <Link
-                href={item.href}
-                key={item.href}
-                className={cx('UnderlineNav-item', {
-                  selected: item.baseHref === currentPath,
-                })}
-              >
-                {item.icon ? (
-                  <>
-                    <item.icon className="UnderlineNav-octicon" />
-                    <span>{item.text}</span>
-                  </>
-                ) : (
-                  item.text
-                )}
-              </Link>
-            ))}
+            {items.map((item) => {
+              const isCurrent = item.baseHref === currentPath
+
+              return (
+                <Link
+                  href={item.href}
+                  key={item.href}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  className={cx('UnderlineNav-item', {
+                    selected: isCurrent,
+                  })}
+                >
+                  {item.icon ? (
+                    <>
+                      <item.icon className="UnderlineNav-octicon" />
+                      <span>{item.text}</span>
+                    </>
+                  ) : (
+                    item.text
+                  )}
+                </Link>
+              )
+            })}
           </div>
 
           <SiteSearch locale={locale} variant="nav-desktop" />
@@ -194,7 +199,9 @@ const Header = ({ locale }: HeaderProps) => {
                 })}
                 aria-expanded={isMobileMenuOpen}
                 aria-haspopup="menu"
-                aria-controls="site-mobile-menu-panel"
+                aria-controls={
+                  isMobileMenuOpen ? 'site-mobile-menu-panel' : undefined
+                }
                 onClick={() => setIsMobileMenuOpen((open) => !open)}
               >
                 <KebabHorizontalIcon className="UnderlineNav-octicon" />
