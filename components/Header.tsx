@@ -292,6 +292,7 @@ const Header = ({ locale }: HeaderProps) => {
           lightLabel={copy.themeLight}
           darkLabel={copy.themeDark}
           systemLabel={copy.themeSystem}
+          className="btn-sm site-chrome-icon-button"
         />
       </div>
     </>

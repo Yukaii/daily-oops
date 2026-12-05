@@ -301,9 +301,7 @@ export default function NightSwitch({
 
   return (
     <button
-      className={cx('night-switch-button btn', className, {
-        'px-2': variant !== 'menu',
-      })}
+      className={cx('night-switch-button btn', className)}
       type="button"
       onClick={handleClick}
       role={role}
