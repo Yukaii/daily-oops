@@ -148,7 +148,7 @@ You can find me on <a href="https://github.com/Yukaii" target="_blank" rel="nore
 
 Here are some of the projects that I've worked on.
 
-For older projects, please visit my [GitHub](https://github.com/Yukaii), or take a look [here](./oldProjects).`,
+For older projects, please visit my [GitHub](https://github.com/Yukaii), or browse [the older projects archive](./oldProjects).`,
     postRow: {
       unreadLabel: "You haven't read this article yet.",
       postedOn: (postNumber, date) => `#${postNumber} posted on ${date}`,
@@ -252,7 +252,7 @@ For older projects, please visit my [GitHub](https://github.com/Yukaii), or take
 
 這裡整理了我做過的一些專案。
 
-如果想看更早期的作品，請到 [GitHub](https://github.com/Yukaii)，或看看 [這裡](./oldProjects)。`,
+如果想看更早期的作品，請到 [GitHub](https://github.com/Yukaii)，或瀏覽 [早期作品列表](./oldProjects)。`,
     postRow: {
       unreadLabel: '你還沒讀過這篇文章。',
       postedOn: (postNumber, date) => `#${postNumber} 發佈於 ${date}`,

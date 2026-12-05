@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    inlineCss: true,
+    optimizePackageImports: ['@primer/octicons-react'],
+  },
   async redirects() {
     return [
       {

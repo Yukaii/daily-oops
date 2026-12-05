@@ -1,3 +1,9 @@
+import '@primer/view-components/app/components/primer/beta/flash.css'
+import '@/styles/typography.scss'
+import '@/styles/markdown.scss'
+import '@/styles/linegutter.scss'
+import '@yukaii/github-highlightjs-themes/themes/github-light-default.css'
+import '@/styles/markdown-dark.scss'
 import type { ComponentPropsWithoutRef } from 'react'
 
 import { render } from '@/lib/markdown'
@@ -22,7 +28,7 @@ const Markdown = ({
   }
 
   return (
-    <main id="main" property="schema:mainEntity" className="e-content ">
+    <div property="schema:mainEntity" className="e-content">
       <CopySnippetBinder />
       <article
         itemScope
@@ -38,7 +44,7 @@ const Markdown = ({
       <a href="https://fed.brid.gy/" style={{ display: 'none' }}>
         https://fed.brid.gy/
       </a>
-    </main>
+    </div>
   )
 }
 

@@ -1,5 +1,6 @@
 'use client'
 
+import '@primer/view-components/app/components/primer/beta/truncate.css'
 import { GrabberIcon, XCircleFillIcon } from '@primer/octicons-react'
 import cx from 'classnames'
 import React from 'react'

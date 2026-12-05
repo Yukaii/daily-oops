@@ -1,9 +1,3 @@
-@use './typography';
-@use './markdown';
-@import '@fortawesome/fontawesome-free/css/fontawesome.css';
-@import '@fortawesome/fontawesome-free/css/solid.css';
-@import '@fortawesome/fontawesome-free/css/brands.css';
-
 html {
   scroll-padding-top: 54px; /* height of sticky header */
   --post-transition-distance: 24px;
@@ -84,6 +78,13 @@ html {
   cursor: pointer;
 }
 
+.markdown-body
+  :is(p, li, blockquote, td, th, dd, h1, h2, h3, h4, h5, h6)
+  a:not(.btn):not(.anchor) {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
 .markdown-body img {
   border-radius: 6px;
   cursor: zoom-in;
@@ -95,12 +96,12 @@ html {
 
   color: #6a737d;
 
-  .fa-check {
+  .copy-icon-check {
     display: none;
     color: var(--fgColor-success);
   }
 
-  .fa-clipboard {
+  .copy-icon-clipboard {
     display: block;
   }
 
@@ -108,11 +109,11 @@ html {
     padding-left: 8px;
     padding-right: 8px;
 
-    .fa-check {
+    .copy-icon-check {
       display: block;
     }
 
-    .fa-clipboard {
+    .copy-icon-clipboard {
       display: none;
     }
   }

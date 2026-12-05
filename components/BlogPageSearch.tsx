@@ -31,15 +31,19 @@ const createFuse = (posts: SearchablePostPreview[]) => {
 export default function BlogPageSearch({ locale, posts }: BlogPageSearchProps) {
   const copy = getMessages(locale)
   const [query, setQuery] = useState('')
+  const [isSearchActive, setIsSearchActive] = useState(false)
   const deferredQuery = useDeferredValue(query.trim())
-  const fuse = useMemo(() => createFuse(posts), [posts])
+  const fuse = useMemo(
+    () => (isSearchActive ? createFuse(posts) : null),
+    [isSearchActive, posts],
+  )
   const postIndexes = useMemo(
     () => new Map(posts.map((post, index) => [post.id, index])),
     [posts],
   )
 
   const visiblePosts =
-    deferredQuery === ''
+    deferredQuery === '' || !fuse
       ? posts
       : fuse.search(deferredQuery).map((result) => result.item)
 
@@ -51,7 +55,11 @@ export default function BlogPageSearch({ locale, posts }: BlogPageSearchProps) {
           type="search"
           className={`form-control ${styles.searchInput}`}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onFocus={() => setIsSearchActive(true)}
+          onChange={(event) => {
+            setIsSearchActive(true)
+            setQuery(event.target.value)
+          }}
           placeholder={copy.siteSearch.placeholder}
           aria-label={copy.siteSearch.placeholder}
           autoComplete="off"

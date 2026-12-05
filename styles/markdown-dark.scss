@@ -1,0 +1,8 @@
+@use 'sass:meta';
+
+html[data-color-mode='dark'],
+.theme-transition-snapshot[data-color-mode='dark'] {
+  @include meta.load-css(
+    '@yukaii/github-highlightjs-themes/themes/github-dark-dimmed.css'
+  );
+}

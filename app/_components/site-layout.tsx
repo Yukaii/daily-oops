@@ -23,7 +23,7 @@ export default function SiteLayout({ children, locale }: SiteLayoutProps) {
     <>
       <KeyboardShortcuts locale={locale} />
       <Header locale={locale} />
-      {children}
+      <main id="main">{children}</main>
       <Footer />
       <ScrollProgress />
 
@@ -43,10 +43,22 @@ export default function SiteLayout({ children, locale }: SiteLayoutProps) {
               github.com/{NEXT_PUBLIC_GITHUB_USERNAME}
             </a>
           ) : null}
-          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-          <img className="u-featured" src="/cover.png" />
-          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-          <img className="u-photo" src="/avatar.jpg" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="u-featured"
+            src="/cover.png"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="u-photo"
+            src="/avatar.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
 
           <div className="p-note">
             <Intro locale={locale ?? DEFAULT_LOCALE} />
