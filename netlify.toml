@@ -1,10 +1,6 @@
 [build]
-command = "npm run build && npm run postbuild"
-base = "."
+command = "pnpm build"
 publish = ".next"
-
-[build.environment]
-NEXT_USE_NETLIFY_EDGE = "true"
 
 [[redirects]]
 from = "/.well-known/host-meta*"
