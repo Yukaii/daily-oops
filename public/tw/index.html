@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yukai Huang</title>
+    <meta
+      name="description"
+      content="Yukai Huang 的連結：部落格、專案與社群。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://yukai.tw/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="me" href="https://mastodon.social/@yukai" />
+    <meta property="og:title" content="Yukai Huang" />
+    <meta property="og:url" content="https://yukai.tw/" />
+    <meta property="og:image" content="https://yukai.tw/tw/avatar.jpg" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #000000;
+        --muted: #555555;
+        --link: #0000ee;
+        --visited: #551a8b;
+        --hot: #ff0000;
+        --hr-dark: #808080;
+        --hr-light: #ffffff;
+        --btn-face: #c0c0c0;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 15px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #000000;
+          --fg: #e0e0e0;
+          --muted: #9a9a9a;
+          --link: #66ccff;
+          --visited: #cc99ff;
+          --hot: #ffff00;
+          --hr-dark: #333333;
+          --hr-light: #777777;
+          --btn-face: #2b2b2b;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 2.5rem 1rem;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.5;
+      }
+      main {
+        width: 100%;
+        max-width: 26rem;
+        text-align: center;
+      }
+      a {
+        color: var(--link);
+      }
+      a:visited {
+        color: var(--visited);
+      }
+      a:hover {
+        color: var(--hot);
+      }
+      img.avatar {
+        width: 80px;
+        height: 80px;
+        display: block;
+        margin: 0 auto 0.75rem;
+        border: 2px outset var(--btn-face);
+        image-rendering: pixelated;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        white-space: nowrap;
+      }
+      .caret {
+        display: inline-block;
+        width: 0.5em;
+        height: 0.9em;
+        margin-left: 2px;
+        vertical-align: -0.05em;
+        background: var(--fg);
+        animation: blink 1s steps(1) infinite;
+      }
+      .done .caret {
+        animation: blink 1s steps(1) 3 forwards;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .typo {
+        color: var(--hot);
+        text-decoration: underline wavy var(--hot);
+        text-underline-offset: 4px;
+      }
+      .tagline {
+        margin: 0.25rem 0 0;
+        color: var(--muted);
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--hr-dark);
+        border-bottom: 1px solid var(--hr-light);
+        margin: 1.5rem 0;
+      }
+      h2 {
+        font-size: 1.125rem;
+        margin: 0 0 0.5rem;
+      }
+      h2::before,
+      h2::after {
+        content: ' ~ ';
+        color: var(--muted);
+        font-weight: normal;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        margin: 0 0 0.6rem;
+      }
+      li a {
+        font-weight: bold;
+      }
+      li small {
+        display: block;
+        color: var(--muted);
+      }
+      .new {
+        color: var(--hot);
+        font-size: 0.75rem;
+        font-weight: bold;
+        font-family: Arial, Helvetica, sans-serif;
+        vertical-align: super;
+        animation: blink 1s steps(1) infinite;
+      }
+      kbd {
+        font-family: inherit;
+        border: 1px solid var(--hr-dark);
+        padding: 0 0.25em;
+      }
+      .social {
+        font-size: 0.9375rem;
+      }
+      .social .sep {
+        color: var(--muted);
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        margin: 0 0 1rem;
+      }
+      .badge {
+        width: 88px;
+        height: 31px;
+        display: grid;
+        place-items: center;
+        border: 2px outset var(--btn-face);
+        background: var(--btn-face);
+        color: var(--fg);
+        font:
+          bold 10px/1.1 Verdana,
+          Geneva,
+          sans-serif;
+        text-decoration: none;
+        letter-spacing: 0.02em;
+      }
+      a.badge:visited {
+        color: var(--fg);
+      }
+      a.badge:active {
+        border-style: inset;
+      }
+      .badge.dark {
+        background: #000080;
+        color: #ffff00;
+      }
+      .badge.oops {
+        background: #ffffcc;
+        color: #cc0000;
+      }
+      .marquee {
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+      .marquee span {
+        display: inline-block;
+        padding-left: 100%;
+        animation: scroll 16s linear infinite;
+      }
+      @keyframes scroll {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      footer small {
+        display: block;
+        margin-top: 0.5rem;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .caret {
+          display: none;
+        }
+        .new {
+          animation: none;
+        }
+        .marquee span {
+          animation: none;
+          padding-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="avatar" src="/tw/avatar.jpg" alt="" width="80" height="80" />
+      <h1 aria-label="Yukai Huang">
+        <span id="name" aria-hidden="true">Yukai Huang</span
+        ><span class="caret" aria-hidden="true"></span>
+      </h1>
+      <p class="tagline">寫程式，也常打錯字。</p>
+
+      <hr />
+
+      <h2>Now</h2>
+      <ul>
+        <li>
+          <a href="https://misstype.yukai.dev/">Misstype 隨打注音</a>
+          <span class="new">NEW!</span>
+          <small
+            >可省略聲調、容錯的注音輸入法 · <kbd>ㄋㄧㄏㄠ</kbd> → 你好</small
+          >
+        </li>
+      </ul>
+
+      <hr />
+
+      <h2>Projects</h2>
+      <ul>
+        <li>
+          <a href="https://garbage.yukai.dev/">台灣垃圾車地圖</a>
+          <small>九個縣市的停靠點、路線與即時 GPS</small>
+        </li>
+        <li>
+          <a href="https://court.yukai.dev/">旁聽小幫手</a>
+          <small>公開審判庭期索引、開庭日曆與法院地圖</small>
+        </li>
+        <li>
+          <a href="https://ibox.yukai.dev/">i 郵箱地圖</a>
+          <small>一個足夠好用的 i 郵箱地圖</small>
+        </li>
+        <li>
+          <a href="https://yukai.dev/">Daily Oops!</a>
+          <small>部落格 · yukai.dev</small>
+        </li>
+      </ul>
+
+      <hr />
+
+      <h2>Elsewhere</h2>
+      <nav class="social" aria-label="Social">
+        [ <a href="https://github.com/Yukaii">GitHub</a>
+        <span class="sep">|</span>
+        <a href="https://mastodon.social/@yukai" rel="me">Mastodon</a>
+        <span class="sep">|</span>
+        <a href="https://www.threads.net/@yukaii_h">Threads</a>
+        <span class="sep">|</span>
+        <a href="https://twitter.com/yukaii_h">Twitter</a>
+        <span class="sep">|</span>
+        <a href="https://www.instagram.com/yukaii_h/">Instagram</a>
+        <span class="sep">|</span>
+        <a href="https://www.twitch.tv/yukaii_h">Twitch</a> ]
+      </nav>
+
+      <hr />
+
+      <footer>
+        <div class="badges">
+          <a class="badge dark" href="https://misstype.yukai.dev/"
+            >ㄅㄆㄇ<br />MISSTYPE</a
+          >
+          <a class="badge oops" href="https://yukai.dev/">DAILY<br />OOPS!</a>
+          <span class="badge">yukai.tw</span>
+        </div>
+        <div class="marquee" aria-hidden="true">
+          <span>★ 歡迎光臨 ★ Welcome to my homepage ★ 錯字是一種風格 ★</span>
+        </div>
+        <small>Best viewed with any browser</small>
+      </footer>
+    </main>
+
+    <script>
+      // Type the name with a typo, then fix it. Daily oops.
+      ;(() => {
+        const el = document.getElementById('name')
+        const h1 = el.parentElement
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const steps = []
+        const type = (s) => [...s].forEach((c) => steps.push(['+', c, 90]))
+        type('Yuaki')
+        steps.push(['oops', '', 550])
+        for (let i = 0; i < 3; i++) steps.push(['-', '', 70])
+        type('kai Huang')
+        let text = ''
+        el.textContent = ''
+        let i = 0
+        const tick = () => {
+          const step = steps[i++]
+          if (!step) return h1.classList.add('done')
+          const [op, ch, wait] = step
+          if (op === '+') text += ch
+          if (op === '-') text = text.slice(0, -1)
+          el.innerHTML =
+            op === 'oops'
+              ? 'Yu<span class="typo">aki</span>'
+              : text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          setTimeout(tick, wait)
+        }
+        setTimeout(tick, 350)
+      })()
+    </script>
+  </body>
+</html>
