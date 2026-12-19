@@ -2,6 +2,29 @@
 command = "pnpm build"
 publish = ".next"
 
+# yukai.tw: links page from public/tw/; everything else goes to yukai.dev.
+# Handled at the CDN because Next rewrites can't reach public/ files here.
+[[redirects]]
+from = "https://yukai.tw/"
+to = "/tw/index.html"
+status = 200
+force = true
+[[redirects]]
+from = "https://yukai.tw/tw/*"
+to = "/tw/:splat"
+status = 200
+force = true
+[[redirects]]
+from = "https://yukai.tw/favicon.ico"
+to = "/favicon.ico"
+status = 200
+force = true
+[[redirects]]
+from = "https://yukai.tw/*"
+to = "https://yukai.dev/:splat"
+status = 301
+force = true
+
 [[redirects]]
 from = "/.well-known/host-meta*"
 to = "https://fed.brid.gy/.well-known/host-meta:splat"
